@@ -1,0 +1,77 @@
+.bucket-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+}
+
+.bucket-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.bucket-card.status-over {
+  border-left: 4px solid #F44336;
+}
+
+.bucket-card.status-warning {
+  border-left: 4px solid #FF9800;
+}
+
+.bucket-card.status-good {
+  border-left: 4px solid #4CAF50;
+}
+
+.bucket-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.bucket-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.bucket-title {
+  flex: 1;
+}
+
+.bucket-title h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin: 0 0 0.25rem 0;
+  color: #212529;
+}
+
+.bucket-remaining {
+  font-size: 0.875rem;
+  color: #6c757d;
+}
+
+.bucket-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.75rem;
+  font-size: 0.9375rem;
+}
+
+.bucket-spent {
+  font-weight: 600;
+  color: #212529;
+}
+
+.bucket-budget {
+  color: #6c757d;
+}

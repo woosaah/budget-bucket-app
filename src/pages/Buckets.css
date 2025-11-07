@@ -1,0 +1,125 @@
+.buckets-page {
+  min-height: 100vh;
+  background-color: #F5F5F5;
+}
+
+.buckets-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.bucket-item {
+  background: white;
+  border-radius: 12px;
+  display: flex;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.bucket-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.bucket-item-color {
+  width: 6px;
+  flex-shrink: 0;
+}
+
+.bucket-item-content {
+  flex: 1;
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.bucket-item-info {
+  flex: 1;
+}
+
+.bucket-item-info h4 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin: 0 0 0.25rem 0;
+  color: #212529;
+}
+
+.bucket-item-info p {
+  font-size: 0.9375rem;
+  color: #6c757d;
+  margin: 0 0 0.5rem 0;
+}
+
+.badge {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 4px;
+}
+
+.bucket-item-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btn-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  border: none;
+  background-color: #f8f9fa;
+  color: #495057;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 1rem;
+}
+
+.btn-icon:hover {
+  background-color: #e9ecef;
+}
+
+.btn-icon.btn-danger {
+  color: #F44336;
+}
+
+.btn-icon.btn-danger:hover {
+  background-color: #ffebee;
+}
+
+.color-picker {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 0.5rem;
+}
+
+.color-option {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s;
+  border: 2px solid transparent;
+}
+
+.color-option:hover {
+  transform: scale(1.1);
+  border-color: #212529;
+}
+
+@media (max-width: 480px) {
+  .bucket-item-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .bucket-item-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
