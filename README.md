@@ -1,182 +1,231 @@
-# Budget Bucket App - Frontend Prototype
+# Budget Bucket App
 
-A beautiful, mobile-first budget management application built with React. This is a frontend-only prototype using mock data to demonstrate the UI/UX and functionality.
+A beautiful, mobile-first budget management application with React frontend and Node.js backend.
+
+## 🎯 Project Status
+
+✅ **Frontend**: Complete UI prototype with authentication integration
+✅ **Backend**: Multi-tenant PostgreSQL API with JWT authentication
+🔄 **Integration**: Frontend ↔ Backend connected (authentication working)
+⏳ **In Progress**: Connecting remaining endpoints (transactions, periods, analytics)
 
 ## Features
 
-- **Dashboard**: View all your budget buckets at a glance with visual progress indicators
-- **Transactions**: List and filter all transactions by bucket and date
-- **Bucket Management**: Create, edit, and delete budget categories (buckets)
-- **Analytics**: Visualize spending patterns with interactive charts
-- **Settings**: Manage accounts, payday settings, and app preferences
-- **Mobile-First Design**: Optimized for mobile devices with responsive layout
-- **Quick Add Button**: Floating action button for easy transaction entry
+- **🔐 Authentication**: Email/password + Google OAuth 2.0
+- **💰 Dashboard**: View all your budget buckets with visual progress indicators
+- **📊 Transactions**: List and filter transactions by bucket and date
+- **🗂️ Bucket Management**: Create, edit, and delete budget categories
+- **📈 Analytics**: Visualize spending patterns with interactive charts
+- **⚙️ Settings**: Manage budget cycles (weekly/fortnightly/monthly)
+- **📱 Mobile-First**: Optimized for mobile devices with responsive layout
+- **🗄️ Multi-Tenant**: Each user gets their own isolated PostgreSQL database
+
+## Quick Start
+
+See **[INTEGRATION_GUIDE.md](./INTEGRATION_GUIDE.md)** for complete setup instructions.
+
+### Frontend Only
+
+```bash
+npm install
+npm run dev
+```
+
+Access at: http://localhost:5173
+
+### Full Stack (Frontend + Backend)
+
+**Terminal 1 - Backend:**
+```bash
+cd backend
+npm install
+cp .env.example .env
+# Edit .env with your PostgreSQL credentials and JWT secrets
+./setup-databases.sh
+npm run dev
+```
+
+**Terminal 2 - Frontend:**
+```bash
+npm install
+npm run dev
+```
+
+Then:
+1. Open http://localhost:5173
+2. Register a new account
+3. Start using the app!
 
 ## Technology Stack
 
+### Frontend
 - **React 19** - UI library
 - **Vite** - Build tool and dev server
 - **React Router** - Client-side routing
 - **Bootstrap 5** - CSS framework
-- **React Bootstrap** - Bootstrap components for React
-- **Recharts** - Charting library for analytics
-- **React Icons** - Icon library
-- **Mock Data** - Hardcoded JSON data (no backend)
+- **Recharts** - Charting library
+- **Axios** - HTTP client
+- **React Context** - State management
 
-## Getting Started
-
-### Prerequisites
-
-- Node.js (v16 or higher)
-- npm (comes with Node.js)
-
-### Installation
-
-1. Clone or download this repository
-2. Install dependencies:
-
-```bash
-npm install
-```
-
-### Running the App
-
-Start the development server:
-
-```bash
-npm run dev
-```
-
-The app will open at `http://localhost:5173` (or another port if 5173 is busy).
-
-### Building for Production
-
-Create a production build:
-
-```bash
-npm run build
-```
-
-Preview the production build:
-
-```bash
-npm run preview
-```
+### Backend
+- **Node.js + Express** - REST API server
+- **PostgreSQL** - Multi-tenant database architecture
+- **Passport.js** - Authentication (Local + Google OAuth)
+- **JWT** - Token-based authentication
+- **Bcrypt** - Password hashing
+- **Express Validator** - Input validation
 
 ## Project Structure
 
 ```
 budget-bucket-app/
-├── src/
-│   ├── components/          # Reusable UI components
-│   │   ├── AddTransactionModal.jsx
-│   │   ├── BucketCard.jsx
-│   │   ├── Header.jsx
-│   │   ├── NavBar.jsx
-│   │   ├── ProgressBar.jsx
-│   │   ├── QuickAddButton.jsx
-│   │   └── TransactionItem.jsx
-│   ├── pages/              # Page components (routes)
-│   │   ├── Dashboard.jsx   # Home page with bucket cards
-│   │   ├── Transactions.jsx # Transaction list with filters
-│   │   ├── Buckets.jsx     # Bucket management
-│   │   ├── Analytics.jsx   # Charts and insights
-│   │   └── Settings.jsx    # App settings
-│   ├── data/               # Mock data
-│   │   └── mockData.js     # All hardcoded data
-│   ├── App.jsx             # Main app component with routing
-│   ├── main.jsx            # App entry point
-│   └── index.css           # Global styles
-├── index.html              # HTML template
-├── package.json            # Dependencies and scripts
-├── vite.config.js          # Vite configuration
-└── README.md              # This file
+├── src/                    # Frontend React code
+│   ├── components/         # Reusable UI components
+│   ├── pages/              # Page components
+│   ├── services/           # API client
+│   ├── context/            # Auth context
+│   └── data/               # Mock data (temporary)
+├── backend/                # Backend Node.js API
+│   ├── src/
+│   │   ├── config/         # Database, Passport config
+│   │   ├── controllers/    # Request handlers
+│   │   ├── routes/         # API routes
+│   │   ├── services/       # Business logic
+│   │   ├── middleware/     # Auth, validation
+│   │   ├── utils/          # Helpers
+│   │   └── sql/            # Database schemas
+│   └── server.js           # Entry point
+├── INTEGRATION_GUIDE.md    # Setup & integration guide
+└── README.md               # This file
 ```
 
-## Mock Data
+## API Endpoints
 
-All data is stored in `src/data/mockData.js` including:
+### ✅ Currently Working
 
-- **8 Budget Buckets** (Groceries, Petrol, Sports, Entertainment, etc.)
-- **25 Transactions** spanning multiple fortnights
-- **3 Mortgage Accounts** (Main, Second, Offset)
-- **Historical Period Data** for analytics charts
-- **Current Fortnight Info** (Oct 28 - Nov 10, 2025)
+```
+POST   /api/auth/register   - Register new user
+POST   /api/auth/login      - Login
+POST   /api/auth/refresh    - Refresh token
+POST   /api/auth/logout     - Logout
+GET    /api/auth/me         - Get current user
+GET    /api/settings        - Get settings
+PUT    /api/settings        - Update settings
+GET    /api/buckets         - List buckets
+POST   /api/buckets         - Create bucket
+PUT    /api/buckets/:id     - Update bucket
+DELETE /api/buckets/:id     - Delete bucket
+```
 
-## Key Features Explained
+### ⏳ Ready to Implement (Templates Provided)
 
-### Dashboard
-- Displays summary of total budget, spent, and remaining
-- Shows all buckets with visual progress bars
-- Color-coded status indicators (green, yellow, red)
-- Floating "+" button to add transactions
+See `backend/CONTROLLERS_TEMPLATE.md` and `backend/ROUTES_TEMPLATE.md`:
+- Transactions (CRUD, CSV import)
+- Budget Periods (advance, rollover)
+- Accounts (CRUD)
+- Categorization Rules
+- Analytics (trends, summaries)
 
-### Transactions
-- Filterable list by bucket and date range
-- Color-coded by bucket
-- Shows running total of filtered transactions
-- Mobile-friendly card layout
+## Authentication Flow
 
-### Buckets Management
-- Add, edit, delete buckets
-- Set fortnightly budget amounts
-- Choose bucket colors
-- Enable/disable rollover for unused budget
+1. **Register**: User creates account → Backend creates isolated database → User logged in
+2. **Login**: Email/password → JWT access token (15min) + refresh token (30 days)
+3. **Protected Routes**: Frontend checks token → Redirects to login if needed
+4. **Token Refresh**: Automatic refresh before expiry
+5. **Logout**: Invalidates refresh token → Clears local storage
 
-### Analytics
-- Budget vs Actual bar chart
-- Spending by bucket pie chart
-- Spending trend line chart over time
-- Top 5 spending categories ranking
+## Database Architecture
 
-### Settings
-- View payday configuration
-- List mortgage accounts with balances
-- Import/Export placeholders (non-functional)
-- App version and about info
+- **Master DB** (`budget_master`): User auth, database mappings
+- **Template DB** (`budget_user_template`): Blueprint for new users
+- **User DBs** (`budget_user_1`, `budget_user_2`, ...): Isolated per-user databases
 
-## Design Highlights
+Each user gets:
+- Own settings (budget cycle, currency)
+- Own buckets and transactions
+- Own accounts and categorization rules
+- Complete data isolation
 
-- **Mobile-First**: Optimized for 375px-428px width (iPhone sizes)
-- **Touch Targets**: Minimum 44px for all buttons and interactive elements
-- **Color Scheme**: Blue primary, green/yellow/red status colors
-- **Smooth Animations**: Subtle hover effects and transitions
-- **Bottom Navigation**: Fixed nav bar for easy thumb access on mobile
+## Development
 
-## What's NOT Included (By Design)
+### Frontend Development
 
-This is a frontend prototype only:
+```bash
+npm run dev        # Start dev server
+npm run build      # Build for production
+npm run preview    # Preview production build
+```
 
-- ❌ No backend API
-- ❌ No database
-- ❌ No data persistence (refresh resets to mock data)
-- ❌ No authentication
-- ❌ No actual CSV import/export
-- ❌ No form validation (basic HTML validation only)
+### Backend Development
 
-## Next Steps for Backend Integration
+```bash
+cd backend
+npm run dev        # Start with auto-reload (nodemon)
+npm start          # Production mode
+```
 
-When ready to add a backend:
+### Testing the Integration
 
-1. **Create API endpoints** for:
-   - GET/POST/PUT/DELETE buckets
-   - GET/POST/DELETE transactions
-   - GET accounts and settings
+1. Start both frontend and backend
+2. Register a new account
+3. Check PostgreSQL for new `budget_user_N` database
+4. Login and navigate the app
+5. Check browser DevTools → Network tab for API calls
 
-2. **Replace mock data** with API calls using fetch or axios
+## Environment Variables
 
-3. **Add state management** (Redux, Zustand, or Context API)
+**Frontend (`.env`):**
+```
+VITE_API_URL=http://localhost:5000/api
+```
 
-4. **Implement authentication** (JWT, OAuth, etc.)
+**Backend (`backend/.env`):**
+```
+PORT=5000
+DB_HOST=localhost
+DB_USER=postgres
+DB_PASSWORD=your_password
+JWT_SECRET=your_64_char_secret
+REFRESH_TOKEN_SECRET=your_64_char_secret
+FRONTEND_URL=http://localhost:5173
+```
 
-5. **Add real CSV import/export** functionality
+## Next Steps
 
-6. **Database schema** should include:
-   - Users table
-   - Buckets table (with user_id foreign key)
-   - Transactions table (with bucket_id and user_id)
-   - Accounts table
-   - Settings table
+1. ✅ Complete authentication integration
+2. ⏳ Connect buckets API to frontend
+3. ⏳ Implement transactions backend endpoints
+4. ⏳ Connect transactions to frontend
+5. ⏳ Implement periods, accounts, analytics
+6. ⏳ Add CSV import functionality
+7. ⏳ Add error handling and loading states
+8. ⏳ Deploy to production
+
+## Documentation
+
+- **[INTEGRATION_GUIDE.md](./INTEGRATION_GUIDE.md)** - Complete setup and integration guide
+- **[backend/README.md](./backend/README.md)** - Backend API documentation
+- **[backend/CONTROLLERS_TEMPLATE.md](./backend/CONTROLLERS_TEMPLATE.md)** - Controller patterns
+- **[backend/ROUTES_TEMPLATE.md](./backend/ROUTES_TEMPLATE.md)** - Route patterns
+
+## Troubleshooting
+
+**Frontend can't connect to backend?**
+- Check backend is running: http://localhost:5000/health
+- Verify VITE_API_URL in `.env`
+- Check CORS settings in `backend/src/app.js`
+
+**Database connection errors?**
+- Verify PostgreSQL is running
+- Check credentials in `backend/.env`
+- Run `psql -U postgres` to test connection
+
+**Token refresh fails?**
+- Normal after backend restart
+- Just login again
+- Check JWT secrets are set in backend `.env`
+
+See [INTEGRATION_GUIDE.md](./INTEGRATION_GUIDE.md) for more troubleshooting.
 
 ## Browser Support
 
@@ -188,12 +237,10 @@ When ready to add a backend:
 
 ## License
 
-This is a personal project prototype. Feel free to use and modify as needed.
-
-## Acknowledgments
-
-Built as a visual prototype to demonstrate the Budget Bucket app concept. Perfect for gathering user feedback and testing UX before backend development.
+MIT
 
 ---
 
-**Ready to show Alysha and your mates!** 🚀💰📱
+**Ready to track your budget with style!** 🚀💰📱
+
+Built with React, Node.js, and PostgreSQL • Multi-tenant architecture • JWT authentication • Mobile-first design

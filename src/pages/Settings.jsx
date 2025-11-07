@@ -1,29 +1,74 @@
 import React from 'react';
-import { FaCalendarAlt, FaUniversity, FaFileImport, FaFileExport, FaInfoCircle } from 'react-icons/fa';
+import { useNavigate } from 'react-router-dom';
+import { FaCalendarAlt, FaUniversity, FaFileImport, FaFileExport, FaInfoCircle, FaSignOutAlt, FaUser } from 'react-icons/fa';
+import { Button } from 'react-bootstrap';
 import Header from '../components/Header';
+import { useAuth } from '../context/AuthContext';
 import { mockAccounts, settingsData } from '../data/mockData';
 import './Settings.css';
 
 const Settings = () => {
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = async () => {
+    await logout();
+    navigate('/login');
+  };
+
   return (
     <div className="settings-page">
       <Header title="Settings" subtitle="Manage your preferences" />
 
       <div className="page-content">
+        {/* User Info */}
+        <div className="settings-section">
+          <div className="settings-header">
+            <FaUser className="settings-icon" />
+            <h3>Account</h3>
+          </div>
+          <div className="settings-item">
+            <div className="settings-label">Display Name</div>
+            <div className="settings-value">{user?.displayName || 'User'}</div>
+          </div>
+          <div className="settings-item">
+            <div className="settings-label">Email</div>
+            <div className="settings-value">{user?.email || 'N/A'}</div>
+          </div>
+          <div className="settings-item">
+            <div className="settings-label">Authentication</div>
+            <div className="settings-value">{user?.authProvider || 'local'}</div>
+          </div>
+          <Button
+            variant="danger"
+            className="w-100 mt-3"
+            onClick={handleLogout}
+          >
+            <FaSignOutAlt /> Logout
+          </Button>
+        </div>
+
         {/* Payday Settings */}
         <div className="settings-section">
           <div className="settings-header">
             <FaCalendarAlt className="settings-icon" />
-            <h3>Payday Settings</h3>
+            <h3>Budget Cycle Settings</h3>
           </div>
           <div className="settings-item">
-            <div className="settings-label">Fortnight Start Day</div>
-            <div className="settings-value">Day {settingsData.payday} (Monday)</div>
+            <div className="settings-label">Budget Cycle</div>
+            <div className="settings-value">Fortnightly</div>
           </div>
           <div className="settings-item">
-            <div className="settings-label">Fortnight Length</div>
-            <div className="settings-value">{settingsData.fortnightLength} days</div>
+            <div className="settings-label">Cycle Start Day</div>
+            <div className="settings-value">Monday</div>
           </div>
+          <div className="settings-item">
+            <div className="settings-label">Currency</div>
+            <div className="settings-value">NZD</div>
+          </div>
+          <p className="text-muted mt-2" style={{ fontSize: '0.875rem' }}>
+            Note: Settings will be managed via API when backend is fully connected
+          </p>
         </div>
 
         {/* Accounts */}
@@ -62,6 +107,9 @@ const Settings = () => {
             <FaFileExport />
             <span>Export Data</span>
           </button>
+          <p className="text-muted mt-2" style={{ fontSize: '0.875rem' }}>
+            CSV import will be available when backend transactions API is complete
+          </p>
         </div>
 
         {/* About */}
@@ -81,10 +129,10 @@ const Settings = () => {
           <div className="about-text">
             <p>
               A simple, visual budget management app to help you track your spending
-              across different categories (buckets) on a fortnightly basis.
+              across different categories (buckets) with flexible budget cycles.
             </p>
             <p className="text-muted">
-              This is a frontend prototype using mock data. No data is saved.
+              Now connected to live backend API with multi-tenant PostgreSQL database!
             </p>
           </div>
         </div>
